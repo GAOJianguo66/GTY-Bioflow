@@ -16,6 +16,21 @@ GTY Bioflow 面向多样品宏基因组和宏转录组项目。可以只处理 D
 
 可分阶段运行，并在中断后复用已完成的任务。准备项目时查看[样品表与 project.yml 填写指南](INPUTS.md)，交付时查看[输出文件与检索指南](OUTPUTS.md)。
 
+## 如何引用
+
+如果使用 GTY Bioflow 处理了论文中的数据，请注明实际使用的版本。以 v0.5.2 为例，方法部分可写为
+
+> Metagenomic and metatranscriptomic data were processed using GTY Bioflow (v0.5.2), a custom analysis workflow developed by Tianyu Gao and available at https://github.com/GAOJianguo66/GTY-Bioflow/tree/a38753363faa08f72cafeec374dd250aed4ce6a2.
+
+**请同时引用实际使用的分析工具和数据库的原始文献。** 默认启用 `report.references: true`。完整分析后，请合并以下两处文献清单，去重并按实际分析步骤核对。
+
+| 分析范围 | 文献目录（默认输出路径） |
+|---|---|
+| 主流程，包括质控、组装、分箱及 MAG 分析 | `results/<run_id>/reports/` |
+| 全 contig 分支，包括功能注释和基因定量 | `results/<run_id>_contig/reports/` |
+
+每个目录的 `references.txt` 可直接阅读，`references.ris` 可导入 EndNote 或 Zotero。清单依据成功任务中调用的工具生成，可能未覆盖全部数据库及依赖。请按所用数据库版本补充相应引文。
+
 ## 生信处理流程
 
 ### 从组装到 MAG 和全 contig 基因目录
