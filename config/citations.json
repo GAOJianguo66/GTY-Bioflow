@@ -1,0 +1,570 @@
+{
+  "fastp": {
+    "type": "JOUR",
+    "title": "fastp: an ultra-fast all-in-one FASTQ preprocessor",
+    "doi": "10.1093/bioinformatics/bty560",
+    "url": "https://doi.org/10.1093/bioinformatics/bty560",
+    "authors": [
+      "Chen, Shifu",
+      "Zhou, Yanqing",
+      "Chen, Yaru",
+      "Gu, Jia"
+    ],
+    "journal": "Bioinformatics",
+    "year": 2018,
+    "volume": "34",
+    "issue": "17",
+    "pages": "i884-i890",
+    "metadata_source": "https://api.crossref.org/works/10.1093/bioinformatics/bty560"
+  },
+  "megahit": {
+    "type": "JOUR",
+    "title": "MEGAHIT: an ultra-fast single-node solution for large and complex metagenomics assembly via succinct de Bruijn graph",
+    "doi": "10.1093/bioinformatics/btv033",
+    "url": "https://doi.org/10.1093/bioinformatics/btv033",
+    "authors": [
+      "Li, Dinghua",
+      "Liu, Chi-Man",
+      "Luo, Ruibang",
+      "Sadakane, Kunihiko",
+      "Lam, Tak-Wah"
+    ],
+    "journal": "Bioinformatics",
+    "year": 2015,
+    "volume": "31",
+    "issue": "10",
+    "pages": "1674-1676",
+    "metadata_source": "https://api.crossref.org/works/10.1093/bioinformatics/btv033"
+  },
+  "metaspades": {
+    "type": "JOUR",
+    "title": "metaSPAdes: a new versatile metagenomic assembler",
+    "doi": "10.1101/gr.213959.116",
+    "url": "https://doi.org/10.1101/gr.213959.116",
+    "authors": [
+      "Nurk, Sergey",
+      "Meleshko, Dmitry",
+      "Korobeynikov, Anton",
+      "Pevzner, Pavel A."
+    ],
+    "journal": "Genome Research",
+    "year": 2017,
+    "volume": "27",
+    "issue": "5",
+    "pages": "824-834",
+    "metadata_source": "https://api.crossref.org/works/10.1101/gr.213959.116"
+  },
+  "flye": {
+    "type": "JOUR",
+    "title": "metaFlye: scalable long-read metagenome assembly using repeat graphs",
+    "doi": "10.1038/s41592-020-00971-x",
+    "url": "https://doi.org/10.1038/s41592-020-00971-x",
+    "authors": [
+      "Kolmogorov, Mikhail",
+      "Bickhart, Derek M.",
+      "Behsaz, Bahar",
+      "Gurevich, Alexey",
+      "Rayko, Mikhail",
+      "Shin, Sung Bong",
+      "Kuhn, Kristen",
+      "Yuan, Jeffrey",
+      "Polevikov, Evgeny",
+      "Smith, Timothy P. L.",
+      "Pevzner, Pavel A."
+    ],
+    "journal": "Nature Methods",
+    "year": 2020,
+    "volume": "17",
+    "issue": "11",
+    "pages": "1103-1110",
+    "metadata_source": "https://api.crossref.org/works/10.1038/s41592-020-00971-x"
+  },
+  "nanoplot": {
+    "type": "JOUR",
+    "title": "NanoPack: visualizing and processing long-read sequencing data",
+    "doi": "10.1093/bioinformatics/bty149",
+    "url": "https://doi.org/10.1093/bioinformatics/bty149",
+    "authors": [
+      "De Coster, Wouter",
+      "D’Hert, Svenn",
+      "Schultz, Darrin T",
+      "Cruts, Marc",
+      "Van Broeckhoven, Christine"
+    ],
+    "journal": "Bioinformatics",
+    "year": 2018,
+    "volume": "34",
+    "issue": "15",
+    "pages": "2666-2669",
+    "metadata_source": "https://api.crossref.org/works/10.1093/bioinformatics/bty149"
+  },
+  "pilon": {
+    "type": "JOUR",
+    "title": "Pilon: An Integrated Tool for Comprehensive Microbial Variant Detection and Genome Assembly Improvement",
+    "doi": "10.1371/journal.pone.0112963",
+    "url": "https://doi.org/10.1371/journal.pone.0112963",
+    "authors": [
+      "Walker, Bruce J.",
+      "Abeel, Thomas",
+      "Shea, Terrance",
+      "Priest, Margaret",
+      "Abouelliel, Amr",
+      "Sakthikumar, Sharadha",
+      "Cuomo, Christina A.",
+      "Zeng, Qiandong",
+      "Wortman, Jennifer",
+      "Young, Sarah K.",
+      "Earl, Ashlee M."
+    ],
+    "journal": "PLoS ONE",
+    "year": 2014,
+    "volume": "9",
+    "issue": "11",
+    "pages": "e112963",
+    "metadata_source": "https://api.crossref.org/works/10.1371/journal.pone.0112963"
+  },
+  "bowtie2": {
+    "type": "JOUR",
+    "title": "Fast gapped-read alignment with Bowtie 2",
+    "doi": "10.1038/nmeth.1923",
+    "url": "https://doi.org/10.1038/nmeth.1923",
+    "authors": [
+      "Langmead, Ben",
+      "Salzberg, Steven L"
+    ],
+    "journal": "Nature Methods",
+    "year": 2012,
+    "volume": "9",
+    "issue": "4",
+    "pages": "357-359",
+    "metadata_source": "https://api.crossref.org/works/10.1038/nmeth.1923"
+  },
+  "samtools": {
+    "type": "JOUR",
+    "title": "Twelve years of SAMtools and BCFtools",
+    "doi": "10.1093/gigascience/giab008",
+    "url": "https://doi.org/10.1093/gigascience/giab008",
+    "authors": [
+      "Danecek, Petr",
+      "Bonfield, James K",
+      "Liddle, Jennifer",
+      "Marshall, John",
+      "Ohan, Valeriu",
+      "Pollard, Martin O",
+      "Whitwham, Andrew",
+      "Keane, Thomas",
+      "McCarthy, Shane A",
+      "Davies, Robert M",
+      "Li, Heng"
+    ],
+    "journal": "GigaScience",
+    "year": 2021,
+    "volume": "10",
+    "issue": "2",
+    "pages": "giab008",
+    "metadata_source": "https://api.crossref.org/works/10.1093/gigascience/giab008"
+  },
+  "metabat2": {
+    "type": "JOUR",
+    "title": "MetaBAT 2: an adaptive binning algorithm for robust and efficient genome reconstruction from metagenome assemblies",
+    "doi": "10.7717/peerj.7359",
+    "url": "https://doi.org/10.7717/peerj.7359",
+    "authors": [
+      "Kang, Dongwan D.",
+      "Li, Feng",
+      "Kirton, Edward",
+      "Thomas, Ashleigh",
+      "Egan, Rob",
+      "An, Hong",
+      "Wang, Zhong"
+    ],
+    "journal": "PeerJ",
+    "year": 2019,
+    "volume": "7",
+    "issue": "",
+    "pages": "e7359",
+    "metadata_source": "https://api.crossref.org/works/10.7717/peerj.7359"
+  },
+  "maxbin2": {
+    "type": "JOUR",
+    "title": "MaxBin 2.0: an automated binning algorithm to recover genomes from multiple metagenomic datasets",
+    "doi": "10.1093/bioinformatics/btv638",
+    "url": "https://doi.org/10.1093/bioinformatics/btv638",
+    "authors": [
+      "Wu, Yu-Wei",
+      "Simmons, Blake A.",
+      "Singer, Steven W."
+    ],
+    "journal": "Bioinformatics",
+    "year": 2015,
+    "volume": "32",
+    "issue": "4",
+    "pages": "605-607",
+    "metadata_source": "https://api.crossref.org/works/10.1093/bioinformatics/btv638"
+  },
+  "semibin2": {
+    "type": "JOUR",
+    "title": "SemiBin2: self-supervised contrastive learning leads to better MAGs for short- and long-read sequencing",
+    "doi": "10.1093/bioinformatics/btad209",
+    "url": "https://doi.org/10.1093/bioinformatics/btad209",
+    "authors": [
+      "Pan, Shaojun",
+      "Zhao, Xing-Ming",
+      "Coelho, Luis Pedro"
+    ],
+    "journal": "Bioinformatics",
+    "year": 2023,
+    "volume": "39",
+    "issue": "Supplement_1",
+    "pages": "i21-i29",
+    "metadata_source": "https://api.crossref.org/works/10.1093/bioinformatics/btad209"
+  },
+  "das_tool": {
+    "type": "JOUR",
+    "title": "Recovery of genomes from metagenomes via a dereplication, aggregation and scoring strategy",
+    "doi": "10.1038/s41564-018-0171-1",
+    "url": "https://doi.org/10.1038/s41564-018-0171-1",
+    "authors": [
+      "Sieber, Christian M. K.",
+      "Probst, Alexander J.",
+      "Sharrar, Allison",
+      "Thomas, Brian C.",
+      "Hess, Matthias",
+      "Tringe, Susannah G.",
+      "Banfield, Jillian F."
+    ],
+    "journal": "Nature Microbiology",
+    "year": 2018,
+    "volume": "3",
+    "issue": "7",
+    "pages": "836-843",
+    "metadata_source": "https://api.crossref.org/works/10.1038/s41564-018-0171-1"
+  },
+  "checkm2": {
+    "type": "JOUR",
+    "title": "CheckM2: a rapid, scalable and accurate tool for assessing microbial genome quality using machine learning",
+    "doi": "10.1038/s41592-023-01940-w",
+    "url": "https://doi.org/10.1038/s41592-023-01940-w",
+    "authors": [
+      "Chklovski, Alex",
+      "Parks, Donovan H.",
+      "Woodcroft, Ben J.",
+      "Tyson, Gene W."
+    ],
+    "journal": "Nature Methods",
+    "year": 2023,
+    "volume": "20",
+    "issue": "8",
+    "pages": "1203-1212",
+    "metadata_source": "https://api.crossref.org/works/10.1038/s41592-023-01940-w"
+  },
+  "drep": {
+    "type": "JOUR",
+    "title": "dRep: a tool for fast and accurate genomic comparisons that enables improved genome recovery from metagenomes through de-replication",
+    "doi": "10.1038/ismej.2017.126",
+    "url": "https://doi.org/10.1038/ismej.2017.126",
+    "authors": [
+      "Olm, Matthew R",
+      "Brown, Christopher T",
+      "Brooks, Brandon",
+      "Banfield, Jillian F"
+    ],
+    "journal": "The ISME Journal",
+    "year": 2017,
+    "volume": "11",
+    "issue": "12",
+    "pages": "2864-2868",
+    "metadata_source": "https://api.crossref.org/works/10.1038/ismej.2017.126"
+  },
+  "gtdbtk": {
+    "type": "JOUR",
+    "title": "GTDB-Tk v2: memory friendly classification with the genome taxonomy database",
+    "doi": "10.1093/bioinformatics/btac672",
+    "url": "https://doi.org/10.1093/bioinformatics/btac672",
+    "authors": [
+      "Chaumeil, Pierre-Alain",
+      "Mussig, Aaron J",
+      "Hugenholtz, Philip",
+      "Parks, Donovan H"
+    ],
+    "journal": "Bioinformatics",
+    "year": 2022,
+    "volume": "38",
+    "issue": "23",
+    "pages": "5315-5316",
+    "metadata_source": "https://api.crossref.org/works/10.1093/bioinformatics/btac672"
+  },
+  "prodigal": {
+    "type": "JOUR",
+    "title": "Prodigal: prokaryotic gene recognition and translation initiation site identification",
+    "doi": "10.1186/1471-2105-11-119",
+    "url": "https://doi.org/10.1186/1471-2105-11-119",
+    "authors": [
+      "Hyatt, Doug",
+      "Chen, Gwo-Liang",
+      "LoCascio, Philip F",
+      "Land, Miriam L",
+      "Larimer, Frank W",
+      "Hauser, Loren J"
+    ],
+    "journal": "BMC Bioinformatics",
+    "year": 2010,
+    "volume": "11",
+    "issue": "1",
+    "pages": "119",
+    "metadata_source": "https://api.crossref.org/works/10.1186/1471-2105-11-119"
+  },
+  "eggnog": {
+    "type": "JOUR",
+    "title": "eggNOG-mapper v2: Functional Annotation, Orthology Assignments, and Domain Prediction at the Metagenomic Scale",
+    "doi": "10.1093/molbev/msab293",
+    "url": "https://doi.org/10.1093/molbev/msab293",
+    "authors": [
+      "Cantalapiedra, Carlos P",
+      "Hernández-Plaza, Ana",
+      "Letunic, Ivica",
+      "Bork, Peer",
+      "Huerta-Cepas, Jaime"
+    ],
+    "journal": "Molecular Biology and Evolution",
+    "year": 2021,
+    "volume": "38",
+    "issue": "12",
+    "pages": "5825-5829",
+    "metadata_source": "https://api.crossref.org/works/10.1093/molbev/msab293"
+  },
+  "interproscan": {
+    "type": "JOUR",
+    "title": "InterProScan 5: genome-scale protein function classification",
+    "doi": "10.1093/bioinformatics/btu031",
+    "url": "https://doi.org/10.1093/bioinformatics/btu031",
+    "authors": [
+      "Jones, Philip",
+      "Binns, David",
+      "Chang, Hsin-Yu",
+      "Fraser, Matthew",
+      "Li, Weizhong",
+      "McAnulla, Craig",
+      "McWilliam, Hamish",
+      "Maslen, John",
+      "Mitchell, Alex",
+      "Nuka, Gift",
+      "Pesseat, Sebastien",
+      "Quinn, Antony F.",
+      "Sangrador-Vegas, Amaia",
+      "Scheremetjew, Maxim",
+      "Yong, Siew-Yit",
+      "Lopez, Rodrigo",
+      "Hunter, Sarah"
+    ],
+    "journal": "Bioinformatics",
+    "year": 2014,
+    "volume": "30",
+    "issue": "9",
+    "pages": "1236-1240",
+    "metadata_source": "https://api.crossref.org/works/10.1093/bioinformatics/btu031"
+  },
+  "sortmerna": {
+    "type": "JOUR",
+    "title": "SortMeRNA: fast and accurate filtering of ribosomal RNAs in metatranscriptomic data",
+    "doi": "10.1093/bioinformatics/bts611",
+    "url": "https://doi.org/10.1093/bioinformatics/bts611",
+    "authors": [
+      "Kopylova, Evguenia",
+      "Noé, Laurent",
+      "Touzet, Hélène"
+    ],
+    "journal": "Bioinformatics",
+    "year": 2012,
+    "volume": "28",
+    "issue": "24",
+    "pages": "3211-3217",
+    "metadata_source": "https://api.crossref.org/works/10.1093/bioinformatics/bts611"
+  },
+  "featurecounts": {
+    "type": "JOUR",
+    "title": "featureCounts: an efficient general purpose program for assigning sequence reads to genomic features",
+    "doi": "10.1093/bioinformatics/btt656",
+    "url": "https://doi.org/10.1093/bioinformatics/btt656",
+    "authors": [
+      "Liao, Yang",
+      "Smyth, Gordon K.",
+      "Shi, Wei"
+    ],
+    "journal": "Bioinformatics",
+    "year": 2013,
+    "volume": "30",
+    "issue": "7",
+    "pages": "923-930",
+    "metadata_source": "https://api.crossref.org/works/10.1093/bioinformatics/btt656"
+  },
+  "salmon": {
+    "type": "JOUR",
+    "title": "Salmon provides fast and bias-aware quantification of transcript expression",
+    "doi": "10.1038/nmeth.4197",
+    "url": "https://doi.org/10.1038/nmeth.4197",
+    "authors": [
+      "Patro, Rob",
+      "Duggal, Geet",
+      "Love, Michael I",
+      "Irizarry, Rafael A",
+      "Kingsford, Carl"
+    ],
+    "journal": "Nature Methods",
+    "year": 2017,
+    "volume": "14",
+    "issue": "4",
+    "pages": "417-419",
+    "metadata_source": "https://api.crossref.org/works/10.1038/nmeth.4197"
+  },
+  "diamond": {
+    "type": "JOUR",
+    "title": "Sensitive protein alignments at tree-of-life scale using DIAMOND",
+    "doi": "10.1038/s41592-021-01101-x",
+    "url": "https://doi.org/10.1038/s41592-021-01101-x",
+    "authors": [
+      "Buchfink, Benjamin",
+      "Reuter, Klaus",
+      "Drost, Hajk-Georg"
+    ],
+    "journal": "Nature Methods",
+    "year": 2021,
+    "volume": "18",
+    "issue": "4",
+    "pages": "366-368",
+    "metadata_source": "https://api.crossref.org/works/10.1038/s41592-021-01101-x"
+  },
+  "mash": {
+    "type": "JOUR",
+    "title": "Mash: fast genome and metagenome distance estimation using MinHash",
+    "doi": "10.1186/s13059-016-0997-x",
+    "url": "https://doi.org/10.1186/s13059-016-0997-x",
+    "authors": [
+      "Ondov, Brian D.",
+      "Treangen, Todd J.",
+      "Melsted, Páll",
+      "Mallonee, Adam B.",
+      "Bergman, Nicholas H.",
+      "Koren, Sergey",
+      "Phillippy, Adam M."
+    ],
+    "journal": "Genome Biology",
+    "year": 2016,
+    "volume": "17",
+    "issue": "1",
+    "pages": "132",
+    "metadata_source": "https://api.crossref.org/works/10.1186/s13059-016-0997-x"
+  },
+  "mummer": {
+    "type": "JOUR",
+    "title": "MUMmer4: A fast and versatile genome alignment system",
+    "doi": "10.1371/journal.pcbi.1005944",
+    "url": "https://doi.org/10.1371/journal.pcbi.1005944",
+    "authors": [
+      "Marçais, Guillaume",
+      "Delcher, Arthur L.",
+      "Phillippy, Adam M.",
+      "Coston, Rachel",
+      "Salzberg, Steven L.",
+      "Zimin, Aleksey"
+    ],
+    "journal": "PLOS Computational Biology",
+    "year": 2018,
+    "volume": "14",
+    "issue": "1",
+    "pages": "e1005944",
+    "metadata_source": "https://api.crossref.org/works/10.1371/journal.pcbi.1005944"
+  },
+  "hmmer": {
+    "type": "JOUR",
+    "title": "Accelerated Profile HMM Searches",
+    "doi": "10.1371/journal.pcbi.1002195",
+    "url": "https://doi.org/10.1371/journal.pcbi.1002195",
+    "authors": [
+      "Eddy, Sean R."
+    ],
+    "journal": "PLoS Computational Biology",
+    "year": 2011,
+    "volume": "7",
+    "issue": "10",
+    "pages": "e1002195",
+    "metadata_source": "https://api.crossref.org/works/10.1371/journal.pcbi.1002195"
+  },
+  "fastp1": {
+    "type": "JOUR",
+    "title": "fastp 1.0: An ultra‐fast all‐round tool for FASTQ data quality control and preprocessing",
+    "doi": "10.1002/imt2.70078",
+    "url": "https://doi.org/10.1002/imt2.70078",
+    "authors": [
+      "Chen, Shifu"
+    ],
+    "journal": "iMeta",
+    "year": 2025,
+    "volume": "4",
+    "issue": "5",
+    "pages": "e70078",
+    "metadata_source": "https://api.crossref.org/works/10.1002/imt2.70078"
+  },
+  "nanopack2": {
+    "type": "JOUR",
+    "title": "NanoPack2: population-scale evaluation of long-read sequencing data",
+    "doi": "10.1093/bioinformatics/btad311",
+    "url": "https://doi.org/10.1093/bioinformatics/btad311",
+    "authors": [
+      "De Coster, Wouter",
+      "Rademakers, Rosa"
+    ],
+    "journal": "Bioinformatics",
+    "year": 2023,
+    "volume": "39",
+    "issue": "5",
+    "pages": "btad311",
+    "metadata_source": "https://api.crossref.org/works/10.1093/bioinformatics/btad311"
+  },
+  "filtlong": {
+    "type": "COMP",
+    "title": "Filtlong: quality filtering tool for long reads",
+    "url": "https://github.com/rrwick/Filtlong",
+    "authors": [
+      "Wick, Ryan"
+    ],
+    "year": "",
+    "journal": "",
+    "doi": ""
+  },
+  "coverm": {
+    "type": "JOUR",
+    "title": "CoverM: read alignment statistics for metagenomics",
+    "doi": "10.1093/bioinformatics/btaf147",
+    "url": "https://doi.org/10.1093/bioinformatics/btaf147",
+    "authors": [
+      "Aroney, Samuel T N",
+      "Newell, Rhys J P",
+      "Nissen, Jakob N",
+      "Camargo, Antonio Pedro",
+      "Tyson, Gene W",
+      "Woodcroft, Ben J"
+    ],
+    "journal": "Bioinformatics",
+    "year": 2025,
+    "volume": "41",
+    "issue": "4",
+    "pages": "btaf147",
+    "metadata_source": "https://api.crossref.org/works/10.1093/bioinformatics/btaf147"
+  },
+  "cdhit": {
+    "type": "JOUR",
+    "title": "CD-HIT: a fast program for clustering and comparing large sets of protein or nucleotide sequences",
+    "authors": [
+      "Li, Weizhong",
+      "Godzik, Adam"
+    ],
+    "year": 2006,
+    "journal": "Bioinformatics",
+    "volume": "22",
+    "issue": "13",
+    "pages": "1658-1659",
+    "doi": "10.1093/bioinformatics/btl158",
+    "url": "https://doi.org/10.1093/bioinformatics/btl158"
+  }
+}

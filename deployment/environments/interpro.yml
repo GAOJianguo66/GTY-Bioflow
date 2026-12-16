@@ -1,0 +1,13 @@
+{
+  "name": "gty040_interpro",
+  "channels": [
+    "conda-forge",
+    "bioconda",
+    "nodefaults"
+  ],
+  "dependencies": [
+    "openjdk=11",
+    "perl",
+    "python=3.11"
+  ]
+}

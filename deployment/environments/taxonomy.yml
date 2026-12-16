@@ -1,0 +1,11 @@
+{
+  "name": "gty040_taxonomy",
+  "channels": [
+    "conda-forge",
+    "bioconda",
+    "nodefaults"
+  ],
+  "dependencies": [
+    "gtdbtk=2.7.2"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "gty040_longread",
+  "channels": [
+    "conda-forge",
+    "bioconda",
+    "nodefaults"
+  ],
+  "dependencies": [
+    "flye=2.9.6",
+    "nanoplot=1.48.0",
+    "filtlong=0.3.1"
+  ]
+}

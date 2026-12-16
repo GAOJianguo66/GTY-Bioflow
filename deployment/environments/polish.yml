@@ -1,0 +1,13 @@
+{
+  "name": "gty040_polish",
+  "channels": [
+    "conda-forge",
+    "bioconda",
+    "nodefaults"
+  ],
+  "dependencies": [
+    "bowtie2=2.5.5",
+    "samtools=1.25",
+    "pilon=1.24"
+  ]
+}

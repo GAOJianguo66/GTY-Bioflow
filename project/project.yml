@@ -1,0 +1,119 @@
+schema_version: 1
+samples: samples.tsv
+run_id: run05
+output_dir: results
+contigs:
+  enabled: true
+resources:
+  threads: 16
+  memory_gb: 128
+  sort_memory_mb: 768
+qc:
+  fastp_min_length: 50
+  fastp_qualified_quality: 20
+  nanoplot: true
+  filtlong: false
+  long_min_length: 1000
+  keep_unpaired: true
+  detect_adapter_for_pe: true
+assembly:
+  short_read_assembler: metaspades
+  coassembly: false
+  min_contig_length: 500
+  ont_mode: nano-hq
+  ont_read_error: null
+  flye_iterations: 1
+  short_reads: true
+  long_reads: true
+  spades_kmers:
+  - 21
+  - 33
+  - 55
+  - 77
+  - 99
+  - 127
+  spades_only_assembler: true
+  megahit_preset: meta-sensitive
+polishing:
+  enabled: true
+  rounds: 1
+  same_sample_only: true
+binning:
+  enabled: true
+  coverage: all_dna
+  metabat2: true
+  maxbin2: true
+  semibin2: true
+  maxbin_markers: 107
+  min_contig_length: 1500
+  metabat_min_bin_size: 200000
+  das_score_threshold: 0.5
+  maxbin_min_contig_length: 500
+mag:
+  completeness: 50
+  contamination: 10
+  primary_ani: 0.9
+  secondary_ani: 0.95
+  minimum_length: 50000
+  taxonomy: true
+  skip_ani_screen: false
+annotation:
+  eggnog: true
+  interproscan: true
+  interpro_applications:
+  - Pfam
+  - SMART
+  - NCBIfam
+  internal_stop_policy: error
+  interpro_residue: true
+  cdhit: true
+  cdhit_identity: 0.95
+  cdhit_coverage: 0.9
+quantification:
+  dna: true
+  min_mapq: 10
+  coverm_min_covered_fraction: 0.1
+rnaseq:
+  enabled: true
+  remove_rrna: true
+  reference: dereplicated_mags
+  strandedness: {}
+  min_mapq: 10
+  salmon: true
+  salmon_gc_bias: true
+  salmon_k: 31
+  salmon_keep_duplicates: true
+  salmon_fld_mean: 200
+  salmon_fld_sd: 80
+report:
+  references: true
+semibin:
+  mode: pretrained
+  environment: wastewater
+  coverage: same_sample
+  threads: 8
+  epochs: 20
+  min_len: 1000
+  batch_size: 1024
+mapping:
+  preset: very-sensitive
+scheduler:
+  total_threads: 32
+  max_tasks: 1
+  total_memory_gb: 256
+task_resources:
+  salmon:
+    threads: 4
+    memory_gb: 16
+  rrna:
+    threads: 8
+    memory_gb: 32
+  eggnog:
+    threads: 16
+    memory_gb: 64
+  interproscan:
+    threads: 16
+    memory_gb: 64
+activity:
+  pairs: {}
+  minimum_dna_tpm: 0.0

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the GTY Bioflow version used in your analysis and cite the underlying tools separately."
+type: software
+title: "GTY Bioflow"
+version: "0.5.2"
+authors:
+  - family-names: Gao
+    given-names: Tianyu
+    website: "https://github.com/GAOJianguo66"
+abstract: "A workflow for metagenomic and metatranscriptomic analysis with linked MAG and contig gene catalogs."
+keywords:
+  - metagenomics
+  - metatranscriptomics
+  - bioinformatics

@@ -1,0 +1,21 @@
+# Portable template; configure database locations on this server.
+conda: conda
+environments:
+  qc: bfbin
+  assembly: bfbin
+  binning: binning
+  checkm2: checkm2
+  taxonomy: gtdbtk
+  annotation: afbin
+  interpro: interproscan
+  longread: longread
+  polish: polish
+  rnaseq: sortmerna
+databases:
+  eggnog: /CHANGE_ME/eggnog
+  gtdbtk: /CHANGE_ME/gtdbtk
+  checkm2: /CHANGE_ME/checkm2.dmnd
+  sortmerna:
+    - /CHANGE_ME/sortmerna.fasta
+executables:
+  interproscan: /CHANGE_ME/interproscan/interproscan.sh
