@@ -14,14 +14,14 @@ def read_matrix(path):
         for row in reader:
             if len(row) != len(header) or row[0] in rows:
                 raise ValueError('Duplicate ID or malformed matrix: '+str(path))
-            values = [float(v) for v in row[1:]]
-            if any(not math.isfinite(v) or v < 0 for v in values):
+            values = [None if v=='NA' else float(v) for v in row[1:]]
+            if any(not math.isfinite(v) or v < 0 for v in values if v is not None):
                 raise ValueError('Nonfinite/negative abundance: '+str(path))
             rows[row[0]] = dict(zip(header[1:], values))
     if not rows:
         raise ValueError('Empty gene matrix: '+str(path))
     for sample in header[1:]:
-        total = math.fsum(row[sample] for row in rows.values())
+        total = math.fsum((row[sample] or 0) for row in rows.values())
         if total and not math.isclose(total, 1e6, rel_tol=1e-5):
             raise ValueError('TPM column does not sum to 1e6: '+sample)
     return header[1:], rows
@@ -40,7 +40,7 @@ def transcription_ratio(dna_path, rna_path, output, pairs, minimum_dna_tpm=0):
         writer=csv.writer(handle,delimiter='\t');writer.writerow(['gene_id',*pairs])
         for gene in sorted(dna):
             writer.writerow([gene,*[rna[gene][rna_id]/dna[gene][dna_id]
-                if dna[gene][dna_id] > minimum_dna_tpm else 'NA'
+                if rna[gene][rna_id] is not None and dna[gene][dna_id] is not None and dna[gene][dna_id] > minimum_dna_tpm else 'NA'
                 for rna_id,dna_id in pairs.items()]])
     temp.replace(output)
     with output.with_name('RNA_DNA_pairing.tsv').open('w') as handle:

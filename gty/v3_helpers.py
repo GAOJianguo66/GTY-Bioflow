@@ -3,7 +3,7 @@ import csv
 import math
 import sys
 from pathlib import Path
-from helpers import fasta, write_fasta
+from helpers import fasta, write_fasta, EMPTY_COMPONENT
 
 
 def representatives(clustered, proteins, coordinates, genome_map, output):
@@ -67,13 +67,22 @@ def pooled_tpm(output, *quant_files):
     expected = None
     if not quant_files:
         raise ValueError('No quantification components')
+    components=[]
     for path in quant_files:
+        with open(path) as f:
+            if f.readline().strip()==EMPTY_COMPONENT:
+                if f.read().strip(): raise ValueError('Invalid empty marker')
+                components.append((Path(path).parent.parent.name,'empty_input'))
+                continue
+        components.append((Path(path).parent.parent.name,'quantified'))
         seen = set()
         with open(path) as handle:
             reader = csv.DictReader(handle, delimiter='\t')
             if not {'Name','Length','EffectiveLength','NumReads'} <= set(reader.fieldnames or []):
                 raise ValueError('Missing Salmon columns: '+str(path))
             for row in reader:
+                if None in row or None in row.values():
+                    raise ValueError('Truncated/extra Salmon fields: '+str(path))
                 gene = row['Name']
                 count, length, effective = float(row['NumReads']), int(row['Length']), float(row['EffectiveLength'])
                 if not gene or gene in seen or length <= 0 or not math.isfinite(count) or count < 0:
@@ -86,12 +95,28 @@ def pooled_tpm(output, *quant_files):
                 counts[gene] = counts.get(gene, 0) + count
                 rates[gene] = rates.get(gene, 0) + (count/effective if count else 0)
                 lengths[gene] = length
+        meta=Path(path).parent/'aux_info/meta_info.json'
+        if meta.is_file():
+            import json
+            info=json.loads(meta.read_text())
+            if info.get('quant_errors'):
+                raise ValueError('Salmon reported quantification errors: '+str(path))
         if not seen or (expected is not None and seen != expected):
-            raise ValueError('Component gene sets differ or empty')
+            from itertools import islice
+            missing=list(islice((g for g in (expected or ()) if g not in seen),5))
+            extra=list(islice((g for g in seen if expected is not None and g not in expected),5))
+            raise ValueError(f'Component gene sets differ or empty: {path}, missing={missing}, extra={extra}')
         expected = seen
     total = math.fsum(rates.values())
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
+    with output.with_name('components.tsv').open('w') as f:
+        w=csv.writer(f,delimiter='\t')
+        w.writerow(['task','status'])
+        w.writerows(components)
+    if expected is None:
+        output.write_text(EMPTY_COMPONENT+'\n')
+        return
     temporary = output.with_name(output.name+'.tmp')
     with temporary.open('w') as handle:
         writer = csv.writer(handle, delimiter='\t')

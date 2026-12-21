@@ -12,6 +12,7 @@ def finalize(base, cfg=None):
             fields = list(reader.fieldnames)
             rows = list(reader)
         lookup = {row['MAG']: row for row in rows}
+        mapping=[]
         for path in sorted((base/'01_MAG/abundance').glob('coverm_*.tsv')):
             kind = 'RNA' if path.stem.startswith('coverm_rna_') else 'DNA'
             sample = path.stem.removeprefix('coverm_rna_' if kind=='RNA' else 'coverm_')
@@ -31,9 +32,19 @@ def finalize(base, cfg=None):
                         lookup[row[0]].update(zip(columns,row[1:]))
                     elif row[0].lower() != 'unmapped':
                         raise ValueError('Unknown MAG in CoverM output: '+row[0])
+                    else:
+                        u=float(row[1])
+                        if not 0<=u<=100: raise ValueError('Invalid CoverM unmapped value')
+                        mapping.append([kind,sample,100-u,u])
+                if not any(x.lower()=='unmapped' for x in seen):
+                    mapping.append([kind,sample,'NA','NA'])
             for row in rows:
                 for column in columns:
                     row.setdefault(column, 'NA')
+        with (base/'01_MAG/MAG_mapping_summary.tsv').open('w') as f:
+            w=csv.writer(f,delimiter='\t')
+            w.writerow(['type','library','MAG_pct','unmapped_pct'])
+            w.writerows(mapping)
         with (base/'01_MAG/MAG_integrated.tsv').open('w') as handle:
             writer=csv.DictWriter(handle, fields, delimiter='\t')
             writer.writeheader()

@@ -11,7 +11,7 @@
 可用于保留原任务目录和配置快照的兼容 0.4 项目。用现有 launcher 环境，在旧项目根目录运行。按实际位置修改软件路径和原 run_id。
 
 ```bash
-APP=/opt/GTY_Bioflow_v0.5.2
+APP=/opt/GTY_Bioflow_v0.5.3
 SOURCE=run01
 bash "$APP/RUN.sh" contigs --workdir "$PWD" --source "$SOURCE" --check
 ```
@@ -72,4 +72,4 @@ python3 "$APP/export_disk.py" --workdir "$PWD" --source "$SOURCE" --copy /media/
 
 默认包含两套 RNA 比对统计。如需同时复制两套 RNA 的 BAM 和索引，在检查和复制命令中都加 `--include-bam`。
 
-交付含代表 MAG、候选 MAG、基因目录、质控、标准化前后的组装、可用的组装附加文件、全 contig 分析和方法资料。复制工具复核 SHA-256，重复执行会核验已有文件，有差异时停止。请用空目标目录，核对客户是否有权接收样品名称、文件路径和序列。交付目录、数据库、项目配置和样品表均不应随软件提交到公开仓库。
+如需候选基因组 FASTA，在预览和复制命令中均加入 `--include-candidate-mags`。默认交付含代表 MAG、候选质量和筛选记录、基因目录、质控、标准化前后的组装、可用的组装附加文件、全 contig 分析和方法资料。复制工具复核 SHA-256，重复执行会核验已有文件，有差异时停止。请用空目标目录，核对客户是否有权接收样品名称、文件路径和序列。交付目录、数据库、项目配置和样品表均不应随软件提交到公开仓库。

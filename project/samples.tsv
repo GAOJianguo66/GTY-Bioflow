@@ -1,3 +1,3 @@
-sample_id	library_id	data_type	file1	file2	strandedness	input_stage	assembly_group	notes	sample_code	quality_note
-Example	Example_DNA	DNA_PE	reads/DNA_R1.fastq.gz	reads/DNA_R2.fastq.gz		raw		replace example paths		
-Example	Example_RNA	RNA_PE	reads/RNA_R1.fastq.gz	reads/RNA_R2.fastq.gz	unstranded	raw		confirm library strandedness		
+sample_id	library_id	data_type	file1	file2	strandedness	input_stage	assembly_group	notes	sample_code	quality_note	concentration_ng_ul	volume_ul	total_ng
+Example	Example_DNA	DNA_PE	reads/DNA_R1.fastq.gz	reads/DNA_R2.fastq.gz		raw		replace example paths					
+Example	Example_RNA	RNA_PE	reads/RNA_R1.fastq.gz	reads/RNA_R2.fastq.gz	unstranded	raw		confirm library strandedness					

@@ -100,7 +100,7 @@ elif tool=='featureCounts':
 elif tool=='coverm':
     definition=Path(val('--genome-definition')).read_text().splitlines()
     genomes=sorted({line.split('\t')[0] for line in definition})
-    put(val('--output-file'),'Genome\tRelative Abundance (%)\tMean\tCovered Fraction\n'+''.join(g+'\t50\t10\t0.9\n' for g in genomes))
+    put(val('--output-file'),'Genome\tRelative Abundance (%)\tMean\tCovered Fraction\nunmapped\t0\tNA\tNA\n'+''.join(g+'\t50\t10\t0.9\n' for g in genomes))
 elif tool=='cd-hit-est':
     records=list(fasta(val('-i')))
     # Collapse identical synthetic CDS into a single representative.

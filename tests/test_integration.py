@@ -111,8 +111,19 @@ class IntegrationTests(unittest.TestCase):
                         subprocess.run([sys.executable,str(ROOT/'export_disk.py'),*args,'--copy',disk,'--include-bam'],check=True)
                     delivery=Path(disk)/('GTY_'+c['run_id'])
                     self.assertTrue((delivery/'SHA256SUMS.txt').is_file())
-                    for folder in ['06_Contig_genes','01_MAG']:
+                    self.assertFalse((delivery/'07_Relationships/candidate_bins').exists())
+                    self.assertTrue((delivery/'00_Summary/gene_MAG_abundance_summary.tsv').is_file())
+                    unit=delivery/'01_MAG/members/MAG_000002'
+                    for key in ['genome.fa','genes.gff','proteins.raw.faa','proteins.faa','gene_clusters.tsv','summary.tsv']:
+                        self.assertTrue((unit/key).is_file(),key)
+                    self.assertIn('K00001',(unit/'annotations.tsv').read_text())
+                    for folder in ['05_Contig_genes','01_MAG']:
                         self.assertTrue((delivery/folder/'RNA_mapping/map_rna_B_R/alignment.bam').exists())
+                with tempfile.TemporaryDirectory() as disk:
+                    subprocess.run([sys.executable,str(ROOT/'export_disk.py'),*args,'--copy',disk,'--include-candidate-mags'],check=True)
+                    delivery=Path(disk)/('GTY_'+c['run_id'])
+                    self.assertTrue(list((delivery/'07_Relationships/candidate_bins').glob('*.fa')))
+                    self.assertFalse(list(delivery.rglob('*.bam')))
                 return
             first=matrix.stat().st_mtime_ns
             resumed=Engine(root,c,site,True,defer=True);Workflow(resumed,samples).run('rnaseq');resumed.run_pending()

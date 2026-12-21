@@ -1,4 +1,4 @@
-# GTY Bioflow 0.5.2 运行逻辑
+# GTY Bioflow 0.5.3 运行逻辑
 
 [配置说明](INPUTS.md) · [输出和检索](OUTPUTS.md) · [补跑与交付](CONTIG.md)
 

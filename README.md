@@ -1,4 +1,4 @@
-# GTY Bioflow 0.5.2
+# GTY Bioflow 0.5.3
 
 作者 Tianyu Gao（高天宇） · [GitHub](https://github.com/GAOJianguo66) · [引用信息](CITATION.cff) · [版本变更](CHANGELOG.md) · [全 contig 补跑与硬盘交付](CONTIG.md)
 
@@ -16,11 +16,25 @@ GTY Bioflow 面向多样品宏基因组和宏转录组项目。可以只处理 D
 
 可分阶段运行，并在中断后复用已完成的任务。准备项目时查看[样品表与 project.yml 填写指南](INPUTS.md)，交付时查看[输出文件与检索指南](OUTPUTS.md)。
 
+## 0.5.3 使用提示
+
+已有任务请继续使用原版本及原配置。新版本会改变任务签名，开始新项目时使用新目录和新 run_id。当前调度策略和默认聚类阈值保持不变。
+
+从软件目录运行以下只读命令，查看主流程和已建立计划的全 contig 分支。
+
+```bash
+python3 status.py /项目路径/results/run05
+```
+
+统计依据 plan.json、state.json 和最近一次调度记录。empty 单列，running 表示上次写入的状态，异常断电后需核对进程。串行补跑发生错误时，未执行的任务显示为 pending。
+
+功能定量只使用全 contig 目录。查看 [每个 MAG 的注释和交付目录](OUTPUTS.md)、[空文库处理](QUANTIFICATION_METHODS.md) 和 [硬盘导出](CONTIG.md)。默认交付筛选与聚类记录，候选基因组 FASTA 按需添加。
+
 ## 如何引用
 
-如果使用 GTY Bioflow 处理了论文中的数据，请注明实际使用的版本。以 v0.5.2 为例，方法部分可写为
+如果使用 GTY Bioflow 处理了论文中的数据，请注明实际使用的版本。以 v0.5.3 为例，方法部分可写为
 
-> Metagenomic and metatranscriptomic data were processed using GTY Bioflow (v0.5.2), a custom analysis workflow developed by Tianyu Gao and available at https://github.com/GAOJianguo66/GTY-Bioflow/tree/a38753363faa08f72cafeec374dd250aed4ce6a2.
+> Metagenomic and metatranscriptomic data were processed using GTY Bioflow (v0.5.3), a custom analysis workflow developed by Tianyu Gao and available at https://github.com/GAOJianguo66/GTY-Bioflow/tree/v0.5.3.
 
 **请同时引用实际使用的分析工具和数据库的原始文献。** 默认启用 `report.references: true`。完整分析后，请合并以下两处文献清单，去重并按实际分析步骤核对。
 
@@ -151,7 +165,7 @@ bash DEPLOY.sh install --plan deployment_plan/plan.json
 在项目根目录打开 Bash，修改软件目录和 launcher 路径。以下命令共用这些变量，重新登录后请重新设置。
 
 ```bash
-APP=/opt/GTY_Bioflow_v0.5.2
+APP=/opt/GTY_Bioflow_v0.5.3
 export GTY_PYTHON="$HOME/gty-bioflow-0.5/envs/launcher/bin/python"
 SITE="$APP/deployment_plan/site.yml"
 ARGS=(--workdir "$PWD" --config project.yml --site "$SITE")

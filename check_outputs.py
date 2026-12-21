@@ -61,7 +61,9 @@ def check(base):
                     samples,rows=read_matrix(path)
                     print(kind,len(rows),'clusters',len(samples),'libraries')
                     for sample in samples:
-                        if not any(r[sample] for r in rows.values()):issues.append(sample+': all-zero TPM')
+                        if not any(r[sample] is not None for r in rows.values()):
+                            print('EMPTY library:',sample)
+                        elif not any(r[sample] for r in rows.values()):issues.append(sample+': all-zero TPM')
                     del rows
                 except (ValueError,KeyError,StopIteration) as exc:issues.append(str(exc))
     return issues

@@ -10,7 +10,7 @@ from pathlib import Path
 NS = {'s': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
 ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]*$')
 COLUMNS = ['sample_id', 'library_id', 'data_type', 'file1', 'file2',
-           'strandedness', 'input_stage', 'assembly_group', 'notes', 'sample_code', 'quality_note']
+           'strandedness', 'input_stage', 'assembly_group', 'notes', 'sample_code', 'quality_note', 'concentration_ng_ul', 'volume_ul', 'total_ng']
 
 def xlsx_rows(path):
     with zipfile.ZipFile(path) as z:
@@ -62,6 +62,9 @@ class Sample:
     notes: str = ''
     sample_code: str = ''
     quality_note: str = ''
+    concentration_ng_ul: str = ''
+    volume_ul: str = ''
+    total_ng: str = ''
 
     def paths(self):
         return [Path(p) for p in (self.file1, self.file2) if p]
@@ -79,13 +82,18 @@ def load_samples(path, workdir, check_files=False):
         raise ValueError('空样本表')
     header = rows[0][1]
     if len(set(header)) != len(header) or not set(COLUMNS[:9]) <= set(header) <= set(COLUMNS):
-        raise ValueError('必须有原九列，允许追加 sample_code 和 quality_note，列名不能重复')
+        raise ValueError('必须有原九列，可选列参见 INPUTS.md，列名不能重复')
     result, ids, files = [], set(), {}
     for line, row in rows[1:]:
         if len(row) > len(header):
             raise ValueError(f'第 {line} 行存在额外列')
         data = dict(zip(header, row + [''] * (len(header) - len(row))))
         s = Sample(**data)
+        import math
+        for key in COLUMNS[11:]:
+            val=getattr(s,key)
+            if val and (not math.isfinite(float(val)) or float(val)<0):
+                raise ValueError(f'{line} {key} 需要非负有限数或留空')
         for name in ['sample_id', 'library_id', 'assembly_group']:
             value = getattr(s, name)
             if (name != 'assembly_group' or value) and (not ID.fullmatch(value) or '..' in value):

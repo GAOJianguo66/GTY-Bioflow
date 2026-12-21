@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release": "0.5.2",
+  "release": "0.5.3",
   "reference": "run03 supplied software inventory; launcher pins chosen for deployment, not run03. InterProScan 5.73-104.0 is external. Transitive dependencies resolved by Conda, not locked until installation.",
   "profiles": {
     "launcher": {

@@ -54,12 +54,12 @@ def export_members(base,dest):
                 contigs[c]=(m,r['original_contig_id'])
                 if not total[m]:
                     (stage/m).mkdir()
-                    handles.get(m,'contigs.tsv').write('MAG\tcontig_id\toriginal_contig_id\n')
+                    handles.get(m,'contigs.tsv').write('MAG\tcontig_id\toriginal_contig_id\tassembly\tlength_bp\n')
                     handles.get(m,'genes.tsv').write('MAG\tcontig_id\toriginal_contig_id\tgene_id\tprotein_id\tstart\tend\tstrand\tMAG_catalog_rep\n')
                     for name in ('genes.fna','proteins.faa'):
                         (stage/m/name).touch()
                 total[m]+=1
-                handles.get(m,'contigs.tsv').write(f"{m}\t{c}\t{r['original_contig_id']}\n")
+
             genes={}
             for r in read_table(membership):
                 c,g=r['contig_id'],r['member_gene']
@@ -78,7 +78,38 @@ def export_members(base,dest):
                     [m,c,orig,g,g,r['start'],r['end'],r['strand'],genes[g][1]])
             if seen!=genes.keys():
                 raise ValueError('Missing MAG gene coordinates')
-            for src,name in [('genes.fna','genes.fna'),('proteins.clean.faa','proteins.faa')]:
+            sources=[('genes.fna','genes.fna'),('proteins.clean.faa','proteins.faa')]
+            if (root/'proteins.faa').is_file(): sources.append(('proteins.faa','proteins.raw.faa'))
+            for m in total:
+                for _,name in sources: (stage/m/name).touch()
+                if (root/'genes.gff').exists(): handles.get(m,'genes.gff').write('##gff-version 3\n')
+            validated={}
+            if (base/'01_MAG/reference.fa').is_file():
+                for head,seq in fasta(base/'01_MAG/reference.fa'):
+                    c=head.split()[0]
+                    if c in validated or not seq: raise ValueError(c)
+                    validated[c]=len(seq)
+                    write_fasta(handles.get(contigs[c][0],'genome.fa'),c,seq)
+                if validated.keys()!=contigs.keys(): raise ValueError('Missing MAG contigs')
+            for c,(m,original) in contigs.items():
+                assembly=original.rsplit('__c',1)[0] if '__c' in original else 'NA'
+                csv.writer(handles.get(m,'contigs.tsv'),delimiter='\t').writerow(
+                    [m,c,original,assembly,validated.get(c,'NA')])
+            if (root/'genes.gff').exists():
+                with (root/'genes.gff').open() as src_gff:
+                    for line in src_gff:
+                        if line.startswith('##FASTA'): break
+                        if line.startswith('#') or not line.strip(): continue
+                        handles.get(contigs[line.split('\t')[0]][0],'genes.gff').write(line)
+            info=base/'01_MAG/MAG_summary.tsv'
+            if info.is_file():
+                for r in read_table(info):
+                    m=r['MAG']
+                    if m not in total: raise ValueError(m)
+                    w=csv.writer(handles.get(m,'summary.tsv'),delimiter='\t')
+                    w.writerow([*r,'contigs','genes'])
+                    w.writerow([*r.values(),total[m],counts[m]])
+            for src,name in sources:
                 seen.clear()
                 for head,seq in fasta(root/src):
                     g=head.split()[0]

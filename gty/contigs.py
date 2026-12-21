@@ -148,6 +148,8 @@ def export(old,base,samples,ids,cfg):
                             pairs,cfg['activity']['minimum_dna_tpm'])
     from gty.catalog import finish_catalog
     finish_catalog(old,base,tmp,ids,reps)
+    from gty.delivery import supplement_reports
+    supplement_reports(old,base,tmp,ids,reps)
     count['annotation_tasks']=sorted(ids & {'eggnog','interproscan'})
     (tmp/'summary.json').write_text(json.dumps(count,indent=2))
     (tmp/'README.txt').write_text("""全量目录包含原项目 通过长度过滤的全部组装 contig。genes.fna 与 proteins.faa 为非冗余代表序列。

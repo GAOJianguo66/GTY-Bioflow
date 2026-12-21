@@ -102,8 +102,12 @@ def main(argv=None):
         import csv
         with (sheet.parent/'sample_quality.tsv').open('w',newline='') as stream:
             writer=csv.writer(stream,delimiter='\t')
-            writer.writerow(['sample_id','library_id','sample_code','quality_note'])
-            writer.writerows([s.sample_id,s.library_id,s.sample_code,s.quality_note] for s in samples)
+            fields=['sample_id','library_id','sample_code','quality_note','concentration_ng_ul','volume_ul','total_ng']
+            writer.writerow(fields+['calculated_ng','review'])
+            for s in samples:
+                calc=float(s.concentration_ng_ul)*float(s.volume_ul) if s.concentration_ng_ul and s.volume_ul else None
+                flag='check_total' if calc is not None and s.total_ng and abs(float(s.total_ng)-calc)>max(1e-8,0.01*calc) else ''
+                writer.writerow([getattr(s,k) for k in fields]+[calc,flag])
         if args.command=='plan':
             print(f'Planned {len(e.plan)} tasks. No analysis commands executed.\n{plan}')
             return 0

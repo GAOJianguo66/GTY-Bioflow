@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite the GTY Bioflow version used in your analysis and cite the underlying tools separately."
 type: software
+repository-code: "https://github.com/GAOJianguo66/GTY-Bioflow"
 title: "GTY Bioflow"
-version: "0.5.2"
+version: "0.5.3"
 authors:
   - family-names: Gao
     given-names: Tianyu

@@ -1,4 +1,4 @@
-# 结果导航 | GTY Bioflow 0.5.2
+# 结果导航 | GTY Bioflow 0.5.3
 
 从项目的 `output_dir` 开始找，默认是 `results/`。下文用 M 和 C 缩写两个目录。以 `run_id: run05` 为例，M 表示 `results/run05/`，C 表示 `results/run05_contig/`。M 和 C 是阅读简写，实际文件夹名由配置决定。只有完成完整模式后才会有 C。硬盘交付路径见末表。
 
@@ -34,7 +34,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| `contigs.tsv` | 包括未预测出基因的 contig。可查 MAG 参考编号和原始组装编号 |
+| `contigs.tsv` | 包括未预测出基因的 contig。可查 MAG 参考编号、原始编号、组装来源和长度。联合组装请结合 assembly_codes.tsv 查样品 |
 | `genes.tsv` | 每个基因的 contig、坐标、链、蛋白 ID 和 MAG 目录内的 CDS 簇代表 |
 | `genes.fna` | 这个 MAG 的全部预测 CDS，保留同簇不同拷贝 |
 | `proteins.faa` | 全部对应的清理后蛋白。针对单个 MAG 查找蛋白家族时优先使用此文件 |
@@ -47,16 +47,34 @@
 2. 以这个 ID 对应 `cluster_members.tsv` 的 `representative_gene`，展开全部 `member_gene` 和 `contig_id`。查 `contig_origin.tsv` 区分直接归属、候选归属和未分箱。用 `MAG_gene_links.tsv` 的 `contig_gene` 继续追溯到 MAG 的预测基因。
 3. 用原代表 ID 查 TPM 或 NumReads 矩阵。一个簇跨多个 MAG 时，只统计一次该簇丰度，不能向每个 MAG 各记一份。MAG 层面的证据另查 `MAG_integrated.tsv`。
 
+## 逐 MAG 补充文件
+
+主流程完成后，在 `M/01_MAG/members/<MAG>/` 查看 `genome.fa`、`genes.gff`、`summary.tsv` 和 `proteins.raw.faa`。保留 0.5.2 命名，`proteins.faa` 是清理后的版本。所有序列采用与坐标表一致的标准 ID。
+
+补跑只写 C 目录。全 contig 注释完成后，`C/deliver/MAG_annotations/<MAG>/` 内的 `gene_clusters.tsv` 和 `annotations.tsv` 分别记录聚类对应及功能。硬盘导出时自动合入各 MAG 文件夹。旧版运行缺失的原始数据可能限制导出范围。
+
+按同 contig、坐标和链关联。cluster_annotation 表示继承代表蛋白注释，no_exact_coordinate_match 表示无精确对应，no_function_record 表示无功能记录（含未启用注释）。均保留原始 MAG 基因。共享丰度不分摊给单个 MAG。
+
+## 统计口径
+
+- `M/01_MAG/MAG_mapping_summary.tsv` 给出 CoverM 的 100 − unmapped 和 unmapped。缺行时填 NA。
+- `C/deliver/gene_MAG_assignment_summary.tsv` 按每簇直接关联的不同代表 MAG 数分为 Others、Single_MAG 和 Multiple_MAGs。单 MAG 关联不表示物种独有。
+- `gene_MAG_abundance_summary.tsv` 按文库分别汇总 TPM 和 NumReads，每簇计一次，分母为该列可用值之和。比例不能解释为原样绝对拷贝数、所有 reads 的比对率或某个 MAG 的独立贡献。
+- `others_members.tsv` 按原始成员计数，D 为进入聚类的非代表候选，X 为其他候选，U 为未收集入候选的 contig。各类成员之和与基因簇数量口径不同。
+- `quant_components.tsv` 记录各组分状态。`unquantified.tsv` 列出所有实际定量文件均缺失的目标，需检查索引记录。整库无输入时看组分状态表。
+
 ## 硬盘交付时的目录
 
 | 目录 | 内容 |
 |---|---|
-| `01_MAG/` | MAG 表、基因组、成员及比对统计 |
-| `02_genes/` | MAG 基因和蛋白、坐标、聚类、可重建查询索引 |
+| `00_Summary/` | 上述统计、样品质量信息、缺失记录和 summary.json |
+| `01_MAG/` | MAG 表、序列、members 下的每个 MAG 及其注释和聚类对应 |
+| `02_MAG_genes/` | MAG 原始与聚类后基因、蛋白和坐标 |
 | `03_qc/` | 质控与比对统计 |
-| `04_Assemblies/<组装名>/` | `before_filter/` 过滤前序列，`filtered/` 过滤后序列与 ID 对照 |
-| `05_Candidate_MAGs/` | 候选、质量和 dRep 记录 |
-| `06_Contig_genes/` | C 的交付表、`all_filtered_contigs.fa` 和 `before_clustering/` 全基因与蛋白 |
-| `07_Methods/` | 两部分方法、文献及运行信息 |
+| `04_Assemblies/` | 按组装分目录，含过滤前后序列与 ID 对照 |
+| `05_Contig_genes/` | all_filtered_contigs.fa、before_clustering、全部坐标和 RNA 回贴 |
+| `06_Nonredundant/` | 全 contig 代表序列、功能注释、DNA/RNA 定量 |
+| `07_Relationships/` | MAG_gene_links.tsv、cluster_members.tsv、cluster_origins.tsv、contig_origin.tsv、短名、候选和 dRep 记录 |
+| `08_Methods/` | 主分析与补跑的方法、文献及版本信息 |
 
-硬盘上的 RNA 统计分别在 `01_MAG/RNA_mapping/`、`06_Contig_genes/RNA_mapping/`。加 `--include-bam` 才复制两套 RNA BAM 及其索引。`rna_mapping.tsv` 内的路径指向原运行目录。
+加 `--include-bam` 才复制两套 RNA BAM 及索引，加 `--include-candidate-mags` 才附带候选基因组。源目录内 rna_mapping.tsv 记录的路径用于原项目追溯。

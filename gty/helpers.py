@@ -370,11 +370,62 @@ def read_statistics(output,*items):
         for label,path in zip(items[::2],items[1::2]):
             n=sum(1 for _ in fastq_records(path));f.write(f'{label}\t{n}\n')
 
+EMPTY_COMPONENT = '#GTY_EMPTY_FASTQ_V1'
 def salmon_empty(cds,output):
     Path(output).parent.mkdir(parents=True,exist_ok=True)
-    with open(output,'w') as f:
-        f.write('Name\tLength\tEffectiveLength\tTPM\tNumReads\n')
-        for h,s in fasta(cds):f.write(f'{h.split()[0]}\t{len(s)}\t0\t0\t0\n')
+    Path(output).write_text(EMPTY_COMPONENT+'\n')
+
+def catalog_matrix(reference, output, metric, *items):
+    """Sorted pooled files allow one streaming pass across all libraries."""
+    from contextlib import ExitStack
+    import math
+    libs=items[::2]
+    if len(items)!=2*len(libs) or not libs or len(set(libs))!=len(libs):
+        raise ValueError('Invalid library list')
+    lengths={}
+    for h,seq in fasta(reference):
+        key=h.split()[0]
+        if key in lengths or not seq: raise ValueError('Invalid reference '+key)
+        lengths[key]=len(seq)
+    if not lengths: raise ValueError('Empty CDS reference')
+    with ExitStack() as stack:
+        readers={}
+        for lib,path in zip(libs,items[1::2]):
+            stream=stack.enter_context(open(path))
+            if stream.readline().strip()==EMPTY_COMPONENT: continue
+            stream.seek(0)
+            readers[lib]=csv.DictReader(stream,delimiter='\t')
+        current={k:next(v,None) for k,v in readers.items()}
+        if not all(current.values()): raise ValueError('Unexpected empty pooled quantification')
+        missing=stack.enter_context(open(Path(output).with_name('excluded_'+metric+'.tsv'),'w'))
+        missing.write('gene_id\treason\n')
+        totals=[0.0]*len(libs)
+        out=stack.enter_context(open(output,'w'))
+        out.write('gene_id\t'+'\t'.join(libs)+'\n')
+        for g in sorted(lengths):
+            hits=[k for k,v in current.items() if v and v['Name']==g]
+            if readers and len(hits)!=len(readers):
+                if hits: raise ValueError(f'Inconsistent targets at {g}, missing in {set(readers)-set(hits)}')
+                missing.write(g+'\tabsent_from_all_nonempty_quant_files\n')
+            vals=[]
+            for i,lib in enumerate(libs):
+                r=current.get(lib)
+                if not r or r['Name']!=g:
+                    vals.append('NA')
+                    continue
+                x=float(r[metric])
+                if not math.isfinite(x) or x<0 or int(r['Length'])!=lengths[g]:
+                    raise ValueError(f'Invalid {metric} or length: {lib} {g}')
+                vals.append(r[metric])
+                totals[i]+=x
+                current[lib]=next(readers[lib],None)
+            out.write(g+'\t'+'\t'.join(vals)+'\n')
+        for lib,r in current.items():
+            if r: raise ValueError(f"Unknown, duplicate or unordered target: {lib} {r['Name']}")
+        if metric=='TPM':
+            for lib,total in zip(libs,totals):
+                if total and not math.isclose(total,1e6,rel_tol=1e-5):
+                    raise ValueError('TPM sum invalid: '+lib)
 
 def salmon_matrix(output,column,*items):
     libs=[];values={};ids=None
@@ -395,7 +446,7 @@ def zero_counts(saf,output):
 
 OPERATIONS = {f.__name__: f for f in [normalize, concatenate, depth_maxbin, bins_table,
     collect_bins, quality_csv, combine_reference, gene_map, normalize_rrna,
-    check_fastq, merge_counts, genome_counts, coverm_definition, empty_sam, empty_files, normalize_single_rrna, sum_counts, reference_audit, read_statistics, salmon_empty, salmon_matrix, zero_counts]}
+    check_fastq, merge_counts, genome_counts, coverm_definition, empty_sam, empty_files, normalize_single_rrna, sum_counts, reference_audit, read_statistics, salmon_empty, catalog_matrix, salmon_matrix, zero_counts]}
 
 if __name__ == '__main__':
     if len(sys.argv) < 2 or sys.argv[1] not in OPERATIONS:

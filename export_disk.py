@@ -40,12 +40,12 @@ def gather():
     for n in ['01_MAG','02_genes','03_qc']:tree(A/n,n)
     for n in ['01_MAG/MAG_integrated.tsv','02_genes/nonredundant/cluster_members.tsv']:
         need(n in items,n)
-    tree(T/'collect_bins/bins','05_Candidate_MAGs/bins')
+    if args.include_candidate_mags: tree(T/'collect_bins/bins','07_Relationships/candidate_bins')
     for path in ['collect_bins/bin_sources.tsv','checkm2/checkm2/quality_report.tsv','drep/drep/data_tables/Wdb.csv','drep/drep/data_tables/Cdb.csv']:
-        add(T/path,'05_Candidate_MAGs/'+Path(path).name,not path.endswith('Cdb.csv'))
-    for p in sorted((T/'gtdbtk/gtdbtk').glob('gtdbtk.*.summary.tsv')):add(p,'05_Candidate_MAGs/GTDB_representatives/'+p.name)
+        add(T/path,'07_Relationships/'+Path(path).name,not path.endswith('Cdb.csv'))
+    for p in sorted((T/'gtdbtk/gtdbtk').glob('gtdbtk.*.summary.tsv')):add(p,'07_Relationships/GTDB_representatives/'+p.name)
     for n in ['annotation_inputs.tsv','methods.txt','references.ris','references.txt','quantification_methods.md','empty_bins.json','excluded_das_'+A.name+'.json','confirmed_zero_metabat.json']:
-        add(A/'reports'/n,'07_Methods/'+n,False)
+        add(A/'reports'/n,'08_Methods/'+n,False)
     for p in sorted(T.glob('qc_*/fastp.html')):
         if p.parent.name in done:add(p,'03_qc/fastp/'+p.parent.name+'.html')
     secondary=set(json.loads((B/'reports/scheduler.json').read_text())['completed'])
@@ -57,7 +57,7 @@ def gather():
     for source,label in [(A,'02_genes'),(B,'06_Contig_genes')]:
         add(source/'tasks/cdhit_mags/genes.fna.clstr',label+'/genes.fna.clstr')
     for path in ('methods.txt','references.txt','references.ris','tool_versions.tsv'):
-        add(B/'reports'/path,'07_Methods/contig/'+path,False)
+        add(B/'reports'/path,'08_Methods/contig/'+path,False)
     for n in sorted(secondary):
         if n.startswith('map_rna_'):
             for f in ['flagstat.txt']+(['alignment.bam','alignment.bam.bai'] if args.include_bam else []):
@@ -70,6 +70,27 @@ def gather():
     add(B/'tasks/all_contigs/reference.fa','06_Contig_genes/all_filtered_contigs.fa')
     for f in ['genes.fna','proteins.faa','proteins.clean.faa','genes.gff','genes.saf','protein_cleanup.tsv']:
         add(B/'tasks/genes_mags'/f,'06_Contig_genes/before_clustering/'+f)
+    add(A/'reports/sample_quality.tsv','00_Summary/sample_quality.tsv',False)
+    add(A/'reports/tool_versions.tsv','08_Methods/tool_versions.tsv',False)
+    # Route generated tables to their disk locations without copying twice.
+    original=dict(items)
+    items.clear()
+    for key,path in original.items():
+        folder,_,rest=key.partition('/')
+        if folder=='02_genes': key='02_MAG_genes/'+rest
+        if key=='01_MAG/MAG_mapping_summary.tsv': key='00_Summary/MAG_mapping_summary.tsv'
+        if folder=='06_Contig_genes':
+            if rest.startswith(('MAG_members/','MAG_annotations/')):
+                key='01_MAG/members/'+rest.split('/',1)[1]
+            elif rest in ('gene_MAG_assignment_summary.tsv','gene_MAG_abundance_summary.tsv','others_members.tsv','summary.json','quant_components.tsv','unquantified.tsv'):
+                key='00_Summary/'+rest
+            elif rest in ('MAG_gene_links.tsv','candidate_contig_genes.tsv','contig_origin.tsv','cluster_members.tsv','cluster_origins.tsv','sample_codes.tsv','assembly_codes.tsv','short_IDs.tsv'):
+                key='07_Relationships/'+rest
+            elif rest.startswith(('before_clustering/','RNA_mapping/')) or rest in ('all_filtered_contigs.fa','all_gene_coordinates.tsv','rna_mapping.tsv'):
+                key='05_Contig_genes/'+rest
+            else: key='06_Nonredundant/'+rest
+        need(key not in items,'交付文件重名 '+key)
+        items[key]=path
     print('组装数',len(assemblies),'文件数',len(items),'可选文件未提供',len(optional))
     sizes=Counter()
     for k,v in items.items():sizes[k.split('/')[0]]+=v.stat().st_size
@@ -134,18 +155,21 @@ def copy(d):
         else:
             with f.open('x',encoding='utf8') as handle:handle.write(body)
     print('复制及 SHA256 校验完成',dest,len(rows))
-README="""GTY Bioflow 项目结果导航
-01_MAG 代表 MAG 的质量、分类和覆盖度见 MAG_integrated.tsv。RNA 覆盖表示转录贡献。
-02_genes 代表 MAG 的基因目录。nonredundant 保存 MAG 目录聚类关系。各代表 MAG 的完整 CDS 和蛋白在 01_MAG/members/，老项目补跑见 06_Contig_genes/MAG_members/。
-03_qc 质控和比对统计。
-04_Assemblies 按组装分目录。before_filter 是组装器输出，filtered 是项目长度过滤后的序列和原始编号对照。assembly_extra 及 depth 表按实际可用情况提供。
-05_Candidate_MAGs 收集到的候选 MAG 和质量、聚类记录。候选集合未经最终筛选。GTDB_representatives 只对应代表 MAG。
-06_Contig_genes 全部通过长度过滤的 contig 及其基因目录。before_clustering 存放聚类前的基因。跨目录查阅 MAG_gene_links.tsv 和 contig_origin.tsv。功能注释和 Salmon 定量在此目录。RNA_mapping 记录回贴统计，BAM 由 --include-bam 选择交付。
-07_Methods 为原 MAG 流程的方法和引用资料，具体文件以实际生成为准。
-SHA256SUMS.txt 记录数据文件的校验值。Linux 下可在本目录运行 sha256sum -c SHA256SUMS.txt。
+README="""GTY Bioflow 0.5.3 交付导航
+00_Summary 质控、MAG 回贴比例、基因簇数量及按文库分组的丰度占比。空文库和未定量基因见 quant_components.tsv 与 unquantified.tsv。
+01_MAG 分类和丰度，members/<MAG>/ 含序列、坐标和全 contig 代表注释。proteins.faa 是清理后的蛋白。旧数据可用文件以清单为准。
+02_MAG_genes MAG 成员和独立 CDS 聚类，保留同一基因组内的各拷贝。
+03_qc 读段质控与比对统计。
+04_Assemblies 每个组装过滤前后的序列和 ID 映射。
+05_Contig_genes 全部保留的 contig、聚类前基因和蛋白、RNA 比对统计。BAM 按需附带。
+06_Nonredundant 全 contig 代表序列、功能注释和定量。原流程说明内的路径以服务器为准。
+07_Relationships 聚类、候选记录、短编号、MAG_gene_links.tsv。使用 contig_catalog_rep 连接定量，不能将共享的总丰度重复计入各 MAG。候选基因组仅按需附带。
+08_Methods 方法、引用与版本信息。请引用实际使用的工具与数据库。
+在交付目录运行 sha256sum -c SHA256SUMS.txt 核查数据文件。
 """
 if __name__=='__main__':
     a=argparse.ArgumentParser()
+    a.add_argument('--include-candidate-mags',action='store_true',help='附带筛选前的候选 MAG FASTA')
     a.add_argument('--include-bam',action='store_true',help='同时交付两套 RNA BAM 和索引')
     a.add_argument('--copy',type=Path,metavar='EXISTING_DISK_DIRECTORY')
     a.add_argument('--workdir',type=Path,required=True)

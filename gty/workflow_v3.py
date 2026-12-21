@@ -82,16 +82,16 @@ class Workflow(PreviousWorkflow):
         name = 'pooled_'+kind+'_'+sample.library_id
         output = self.d(name)/'quant.sf'
         self.add(name, [[self.helper('pooled_tpm', output, *quant_files)]],
-                 [output], quant_files,
+                 [output, output.with_name('components.tsv')], quant_files,
                  'Sum component NumReads/EffectiveLength then normalize to one million; PE plus QC orphans')
         return output
 
     def matrices(self, kind, entries):
         root = self.d('unified_'+kind)
         self.add('unified_'+kind,
-            [[self.e.internal('salmon_matrix', root/(metric+'.tsv'), metric, *entries)]
+            [[self.e.internal('catalog_matrix', self.mag_genes['cds'], root/(metric+'.tsv'), metric, *entries)]
              for metric in ('TPM', 'NumReads')],
-            [root/'TPM.tsv', root/'NumReads.tsv'], entries[1::2])
+            [root/'TPM.tsv', root/'NumReads.tsv',root/'excluded_TPM.tsv',root/'excluded_NumReads.tsv'], [self.mag_genes['cds'],*entries[1::2]])
 
     def quant(self):
         if not self.c['quantification']['dna'] or self.mag_ref is None:
@@ -109,7 +109,7 @@ class Workflow(PreviousWorkflow):
         salmon_index = self.d('salmon_dna_index')/'index'
         self.add('salmon_dna_index', [[self.e.cmd('annotation', 'salmon', 'index',
             '-t', self.mag_genes['cds'], '-i', salmon_index, '-p', self.threads,
-            '-k', self.c['rnaseq']['salmon_k'])]], [salmon_index], [self.mag_genes['cds']])
+            '-k', self.c['rnaseq']['salmon_k'], *(['--keepDuplicates'] if self.c['rnaseq']['salmon_keep_duplicates'] else []))]], [salmon_index], [self.mag_genes['cds']])
         entries = []
         for sample in self.samples:
             if sample.data_type != 'DNA_PE':

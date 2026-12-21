@@ -18,7 +18,7 @@ cp -n project/project.yml project/samples.tsv "$PROJECT/"
 
 ## 2. 填写样品表
 
-每行一个文库。`project/samples.tsv` 是可复制的模板，使用制表符和 UTF-8。若使用 Excel，将 `samples` 改为 `samples.xlsx` 并把工作表命名为 `samples`。第一行是表头，禁止合并单元格和公式。编号建议设为文本。前九列保留列名，值按规则可留空。最后两列为选填扩展列，兼容原九列模板。
+每行一个文库。`project/samples.tsv` 是可复制的模板，使用制表符和 UTF-8。若使用 Excel，将 `samples` 改为 `samples.xlsx` 并把工作表命名为 `samples`。第一行是表头，禁止合并单元格和公式。编号建议设为文本。前九列保留列名，值按规则可留空。最后五列为选填扩展列，兼容原九列模板。
 
 | 列 | 填写方式 | 示例 |
 |---|---|---|
@@ -33,6 +33,11 @@ cp -n project/project.yml project/samples.tsv "$PROJECT/"
 | `notes` | 原始备注，可空 | `第二批` |
 | `sample_code` | 可空。2–6 位，字母开头，使用英文字母和数字，转为大写。一个样品对应一个代码 | `A1` |
 | `quality_note` | 可空。记录客户质量报告信息，不更改过滤阈值，不自动排除样品 | `未提供报告` |
+| `concentration_ng_ul` | 选填，原液浓度，ng/µL | 1.25 |
+| `volume_ul` | 选填，回收体积，µL | 20 |
+| `total_ng` | 选填，实测总量，ng | 25 |
+
+可选数字请填写非负有限数。缺失时留空。reports/sample_quality.tsv 单列浓度乘体积的计算值，实测量与计算值偏差超过 1% 时提示 check_total，仅用于核对录入，不做样品剔除或绝对定量。
 
 `sample_id`、`library_id`、`assembly_group` 以英文字母或数字开头，可含点、下划线、短横线，不允许连续两个点。路径不要包含制表符、换行或逗号。一个文件不能重复用于不同文库。`.gz` 文件需真实压缩。
 

@@ -1,4 +1,4 @@
-# GTY Bioflow 0.5.2 — quantification definition
+# GTY Bioflow 0.5.3 — quantification definition
 
 ## Reference and analysis units
 Prodigal CDS are clustered across all length-filtered assembled contigs with CD-HIT-EST at 95%
@@ -28,7 +28,9 @@ measurements of this experiment. PE RNA enables GC correction when configured;
 singletons do not. DNA disables effective-length correction because genomic
 fragments are not bounded by transcript ends. The resulting DNA TPM is a
 length-normalized relative gene-abundance measure, not a transcript count.
-A zero-count sample is exported as zeros, not fabricated one-million TPM.
+A measured target with zero assigned fragments is reported as zero. A verified empty input component stores the single marker #GTY_EMPTY_FASTQ_V1 at the internal quant.sf path. Do not parse that marker as native Salmon output. The pool omits empty components and records components.tsv. If all inputs are empty the final column contains NA. A nonempty component with a missing header, no target rows, duplicate IDs or inconsistent target sets fails validation.
+
+Both indexes use rnaseq.salmon_keep_duplicates. The final matrices use the sorted representative CDS IDs. A target absent from every real component is NA and listed in unquantified.tsv. Investigate exclusions against the reference and Salmon logs before interpreting the results. Consistent omissions alone cannot distinguish index exclusions from shared input errors. quant_components.tsv identifies empty inputs. The three group percentages use only observed values, with NA for a zero denominator.
 
 ## Paired transcript/gene ratio
 
